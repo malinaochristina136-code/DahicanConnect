@@ -3,7 +3,7 @@
 ## Entry 01 - Project Initialization
 
 Date: December 14, 2026
-Member: REYNAN
+Member: TINA
 Activity: Activity 1
 AI Tool: ChatGPT
 
