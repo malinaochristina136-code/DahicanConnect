@@ -117,12 +117,10 @@ export function initReservationPage() {
                 selectedPackage
             });
 
-        if (!validation.valid) {
-
-            showMessage(
-                validation.message,
-                'error'
-            );
+        if (validation !== null) {
+    showMessage(validation, 'error');
+    return;
+}
 
             return;
         }
