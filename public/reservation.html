@@ -1,0 +1,197 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Reservation | DahicanConnect</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/reservation.css">
+</head>
+
+<body>
+
+    <header class="booking-header">
+        <div class="booking-nav">
+            <a href="index.html" class="booking-logo">
+                Dahican<span>Connect.</span>
+            </a>
+
+            <a href="packages.html" class="back-link">
+                &larr; Explore Services
+            </a>
+        </div>
+    </header>
+
+    <main class="reservation-container">
+
+        <section class="reservation-heading">
+            <span class="eyebrow">YOUR NEXT ADVENTURE</span>
+            <h1>Book your surf experience.</h1>
+            <p>
+                Choose your preferred package and schedule
+                for your Dahican adventure.
+            </p>
+        </section>
+
+        <div class="reservation-layout">
+
+            <section class="reservation-card">
+
+                <h2>Reservation details</h2>
+                <p class="muted">Complete the information below.</p>
+
+                <form id="reservationForm">
+
+                    <div class="form-group">
+                        <label for="packageId">Surfing package</label>
+                        <select id="packageId" required>
+                            <option value="">Select a package</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="fullName">Full name</label>
+                        <input type="text" id="fullName"
+                            placeholder="Enter your full name"
+                            maxlength="100" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email address</label>
+                        <input type="email" id="email"
+                            placeholder="you@example.com" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Contact number</label>
+                        <input type="tel" id="phone"
+                            placeholder="09XXXXXXXXX"
+                            pattern="09[0-9]{9}" required>
+                    </div>
+
+                    <div class="form-row">
+
+                        <div class="form-group">
+                            <label for="reservationDate">
+                                Preferred date
+                            </label>
+                            <input type="date"
+                                id="reservationDate" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="reservationTime">
+                                Preferred time
+                            </label>
+
+                            <select id="reservationTime" required>
+                                <option value="">Select time</option>
+                                <option value="07:00">7:00 AM</option>
+                                <option value="08:00">8:00 AM</option>
+                                <option value="09:00">9:00 AM</option>
+                                <option value="10:00">10:00 AM</option>
+                                <option value="13:00">1:00 PM</option>
+                                <option value="14:00">2:00 PM</option>
+                                <option value="15:00">3:00 PM</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                    <div class="form-group">
+                        <label for="participants">
+                            Number of participants
+                        </label>
+                        <input type="number" id="participants"
+                            min="1" max="10" value="1" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="notes">
+                            Additional notes (optional)
+                        </label>
+                        <textarea id="notes" rows="4"
+                            maxlength="500"
+                            placeholder="Any special requests?"></textarea>
+                    </div>
+
+                    <label class="agreement">
+                        <input type="checkbox" id="agreement" required>
+                        <span>
+                            I understand that reservations are subject
+                            to availability, weather conditions,
+                            and provider confirmation.
+                        </span>
+                    </label>
+
+                    <button type="submit" class="reserve-button">
+                        Submit Reservation
+                    </button>
+
+                    <div id="formMessage"
+                        role="status" aria-live="polite"></div>
+
+                </form>
+
+            </section>
+
+            <aside class="booking-summary">
+
+                <h2>Booking summary</h2>
+
+                <img id="summaryImage"
+                    alt="Selected surfing package" hidden>
+
+                <h3 id="summaryName">No package selected</h3>
+                <p id="summaryDuration">Select a package to continue.</p>
+
+                <div class="summary-row">
+                    <span>Price per participant</span>
+                    <strong id="summaryPrice">₱0.00</strong>
+                </div>
+
+                <div class="summary-row">
+                    <span>Participants</span>
+                    <strong id="summaryParticipants">1</strong>
+                </div>
+
+                <div class="summary-row">
+                    <span>Preferred date</span>
+                    <strong id="summaryDate">Not selected</strong>
+                </div>
+
+                <div class="summary-row">
+                    <span>Preferred time</span>
+                    <strong id="summaryTime">Not selected</strong>
+                </div>
+
+                <div class="summary-total">
+                    <span>Estimated total</span>
+                    <h2 id="summaryTotal">₱0.00</h2>
+                </div>
+
+                <p class="booking-notice">
+                    No payment is collected through this prototype.
+                    Reservations require provider confirmation.
+                </p>
+
+            </aside>
+
+        </div>
+
+    </main>
+
+    <footer class="booking-footer">
+        <p>
+            &copy; <span id="currentYear"></span>
+            DahicanConnect. All rights reserved.
+        </p>
+    </footer>
+
+    <script type="module" src="js/reservation.js"></script>
+
+</body>
+</html>
