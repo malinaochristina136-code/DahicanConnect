@@ -118,10 +118,7 @@ export function initReservationPage() {
             });
 
         if (validation !== null) {
-    showMessage(validation, 'error');
-    return;
-}
-
+            showMessage(validation, 'error');
             return;
         }
 
