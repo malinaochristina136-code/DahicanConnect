@@ -66,3 +66,261 @@ details navigation were tested successfully.
 The page was also checked for mobile responsiveness.
 The beginner surfing image was replaced with a more
 appropriate image to improve visual presentation.
+
+
+---
+
+## Activity 2 - Reservation Module Development
+
+**Date:** December 15, 2026
+**Contributor:** Erica Nicole Canales
+**AI Tool:** ChatGPT
+**Branch:** feature/erica-reservations
+
+### Task
+
+Develop a responsive reservation interface for
+DahicanConnect with client-side validation,
+dynamic package selection, and automatic
+price calculation.
+
+### Prompt
+
+Help develop a reservation module using HTML,
+CSS, and vanilla JavaScript. Implement ES6
+modules, pure functions, form validation,
+dynamic booking summaries, and Philippine
+currency and date formatting.
+
+### AI Assistance
+
+ChatGPT provided guidance and sample code for:
+
+- Responsive reservation form design.
+- Dynamic package selection using URL parameters.
+- Automatic calculation of reservation costs.
+- Validation of customer information.
+- Validation of participant count and schedule.
+- Currency formatting using Intl.NumberFormat.
+- Date formatting using Intl.DateTimeFormat.
+- GitHub branch synchronization.
+- Troubleshooting a blank reservation page.
+
+### Implementation
+
+The reservation module includes the following files:
+
+- public/reservation.html
+- public/css/reservation.css
+- public/js/reservation.js
+
+The module imports package information from
+data.js and updates the booking summary
+whenever the customer changes the selected
+package or reservation details.
+
+### Problem Encountered
+
+The reservation page initially displayed a
+blank screen because the local project files
+were not properly synchronized with the
+remote GitHub branch.
+
+Untracked local reservation files were also
+identified during troubleshooting.
+
+### Solution
+
+The local files were temporarily backed up
+using Git stash. The latest changes were
+then retrieved from the remote feature branch.
+
+After synchronization, the reservation page
+displayed correctly through Live Server.
+
+### Testing and Verification
+
+The following tests were reported as passed:
+
+- Automatic package selection.
+- Dynamic package image display.
+- Philippine currency formatting.
+- Reservation page layout.
+- Automatic total price calculation.
+- Successful form validation.
+- Invalid email and contact number validation.
+- Past date validation.
+- Participant limit validation.
+- Mobile responsiveness.
+
+### Learning
+
+This activity demonstrates how HTML, CSS,
+and JavaScript work together to create an
+interactive reservation module.
+
+It also demonstrates the importance of pure
+functions, input validation, ES6 modules,
+DOM manipulation, and proper Git branch
+management during collaborative development.
+
+### Limitations
+
+The reservation module currently performs
+client-side validation only. Reservation
+records are not yet permanently stored in
+a database, and actual service availability
+is not yet verified by a backend server.
+
+### Result
+
+The reservation interface was successfully
+displayed and the reported functionality
+tests passed. The module is ready for
+integration into the main branch after review.
+
+
+## Activity 3 — MVC Architecture
+
+**Contributor:** Reynand Argallon
+**AI Tool:** ChatGPT
+
+### AI Interaction — MVC Architecture Planning
+
+**Prompt:**
+How can we restructure DahicanConnect using the
+Model-View-Controller architecture with vanilla JavaScript?
+
+**AI Assistance:**
+ChatGPT suggested separating data management, user
+interface rendering, and application control into
+Models, Views, and Controllers.
+
+**Implementation:**
+The project was reorganized into models, views,
+and controllers directories under public/js.
+
+### AI Interaction — Model Implementation
+
+**Prompt:**
+Help implement the package and reservation models
+using reusable JavaScript functions.
+
+**AI Assistance:**
+ChatGPT provided guidance on package retrieval,
+category filtering, currency formatting, reservation
+validation, and total price calculation.
+
+**Files:**
+- public/js/models/packageModel.js
+- public/js/models/reservationModel.js
+
+### AI Interaction — View Implementation
+
+**Prompt:**
+How can we separate DOM manipulation and interface
+rendering from the application logic?
+
+**AI Assistance:**
+ChatGPT suggested reusable functions for displaying
+package cards, package details, reservation summaries,
+and validation messages.
+
+**Files:**
+- public/js/views/packageView.js
+- public/js/views/reservationView.js
+
+### AI Interaction — Controller Implementation
+
+**Prompt:**
+Help connect the Models and Views through JavaScript
+Controllers while maintaining existing functionality.
+
+**AI Assistance:**
+ChatGPT provided guidance on handling user events,
+retrieving model data, updating the interface, and
+processing reservation form submissions.
+
+**Files:**
+- public/js/controllers/packageController.js
+- public/js/controllers/reservationController.js
+
+### AI Interaction — JavaScript Refactoring
+
+**Prompt:**
+How can we refactor the existing JavaScript entry
+points to initialize the MVC Controllers?
+
+**AI Assistance:**
+ChatGPT suggested using ES6 imports and initialization
+functions instead of keeping all application logic
+inside the original JavaScript files.
+
+**Files:**
+- public/js/packages.js
+- public/js/package-details.js
+- public/js/reservation.js
+
+### AI Interaction — HTML Integration
+
+**Prompt:**
+Verify whether the HTML script tags are compatible
+with the MVC architecture.
+
+**AI Assistance:**
+ChatGPT reviewed the HTML script tags and confirmed
+the use of type="module" for JavaScript entry points
+that depend on ES6 imports. It also identified
+inconsistent equipment rental navigation links.
+
+**Implementation:**
+The script tags were retained, and equipment navigation
+links were updated to use category filtering.
+
+### AI Interaction — Debugging Reservation Controller
+
+**Prompt:**
+Why is the reservation dropdown empty and why is
+the booking summary not updating after MVC refactoring?
+
+**AI Assistance:**
+ChatGPT reviewed the browser console error and the
+reservation source code. It identified extra return
+and closing brace statements in reservationController.js.
+
+**Resolution:**
+The duplicate statements were removed. The validation
+logic was corrected to handle error messages and null
+values returned by the reservation model.
+
+**Verification:**
+The corrected controller passed the Node.js syntax
+check. The reservation page successfully loaded its
+package information after local synchronization.
+
+### AI Interaction — MVC Functionality Testing
+
+**Prompt:**
+Provide a testing procedure to verify the reservation
+module after correcting the MVC implementation.
+
+**AI Assistance:**
+ChatGPT provided test cases for package selection,
+automatic price calculation, date and time updates,
+form validation, and successful submission messages.
+
+**Result:**
+Reservation tests were reported as successful after
+the syntax correction and local browser testing.
+
+**Human Verification:**
+The team reviewed the AI-generated suggestions,
+performed local testing, and corrected identified
+errors before preparing the changes for integration.
+
+**Limitations:**
+The reservation module is currently a frontend
+prototype. Actual database storage, authentication,
+and server-side processing will be implemented in
+later activities.
+
