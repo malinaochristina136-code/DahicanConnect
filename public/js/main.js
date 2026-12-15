@@ -4,27 +4,48 @@ const menuToggle = document.querySelector('#menuToggle');
 const navLinks = document.querySelector('#navLinks');
 
 // Toggle the mobile navigation
-const toggleMenu = () => {
+function toggleMenu() {
+    if (!menuToggle || !navLinks) return;
+
     const isOpen = navLinks.classList.toggle('open');
 
-    menuToggle.setAttribute('aria-expanded', String(isOpen));
-};
+    menuToggle.setAttribute(
+        'aria-expanded',
+        String(isOpen)
+    );
+}
 
-// Register navigation event
+// Initialize mobile navigation
 if (menuToggle && navLinks) {
-    menuToggle.addEventListener('click', toggleMenu);
 
+    menuToggle.addEventListener(
+        'click',
+        toggleMenu
+    );
+
+    // Close navigation after selecting a link
     navLinks.querySelectorAll('a').forEach(link => {
+
         link.addEventListener('click', () => {
+
             navLinks.classList.remove('open');
-            menuToggle.setAttribute('aria-expanded', 'false');
+
+            menuToggle.setAttribute(
+                'aria-expanded',
+                'false'
+            );
+
         });
+
     });
+
 }
 
 // Automatically update the footer year
-const yearElement = document.querySelector('#currentYear');
+const yearElement =
+    document.querySelector('#currentYear');
 
 if (yearElement) {
-    yearElement.textContent = new Date().getFullYear();
+    yearElement.textContent =
+        new Date().getFullYear();
 }
