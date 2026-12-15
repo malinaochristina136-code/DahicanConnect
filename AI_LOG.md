@@ -324,3 +324,96 @@ prototype. Actual database storage, authentication,
 and server-side processing will be implemented in
 later activities.
 
+---
+
+## Activity 4 — Reservation Form Validation Improvements
+
+**Date:** December 15, 2026  
+**Contributor:** Tina  
+**AI Tool:** ChatGPT  
+**Branch:** `feature/tina-activity4`
+
+### Task
+
+Improve the existing reservation form by implementing clearer client-side validation feedback, inline field error messages, and consistent success and error notifications.
+
+### Prompt
+
+Help review and improve the existing reservation controller, HTML, and CSS. Implement custom validation feedback while preserving the existing reservation functionality, MVC structure, and interface design.
+
+### AI Assistance
+
+ChatGPT reviewed the existing reservation files and identified inconsistencies between the data structure expected by `reservationModel.js` and the information passed by `reservationController.js`.
+
+ChatGPT provided guidance on:
+
+- Implementing custom client-side form validation.
+- Displaying inline error messages below invalid fields.
+- Highlighting invalid input fields using red borders.
+- Improving success and error notification styles.
+- Correcting the data structure passed from the controller to the reservation model.
+- Preserving automatic package selection and booking summary calculations.
+- Maintaining the existing responsive reservation interface.
+- Improving the accuracy of reservation submission messages.
+
+### Implementation
+
+The following files were updated:
+
+- `public/reservation.html`
+- `public/css/reservation.css`
+- `public/js/controllers/reservationController.js`
+
+The reservation form was updated to support custom validation instead of relying entirely on browser-native validation messages.
+
+The CSS was improved to provide visual feedback for invalid fields and form notifications.
+
+The reservation controller was also corrected to pass the expected information to the reservation model, including the selected package, participant count, preferred date, preferred time, and agreement status.
+
+The existing `reservationModel.js` and `reservationView.js` were retained.
+
+### Problem Encountered
+
+The reservation controller initially passed reservation information using property names that did not match the structure expected by `reservationModel.js`.
+
+There was also an inconsistency between the notification classes used by the controller and the CSS styles.
+
+These issues could cause valid reservation information to be rejected or notification styles to display incorrectly.
+
+### Solution
+
+The controller was updated to use the correct property names expected by the reservation model.
+
+The notification classes were also aligned with the existing CSS styles. Additional handling was implemented for invalid schedules and field-level validation feedback.
+
+The successful validation message was clarified to indicate that the reservation is only a frontend demonstration and has not been saved or confirmed.
+
+### Testing and Verification
+
+The following tests were successfully completed using Live Server:
+
+- Empty form validation.
+- Invalid email validation.
+- Invalid mobile number validation.
+- Invalid or past reservation schedule validation.
+- Required agreement checkbox validation.
+- Automatic package selection.
+- Automatic total price calculation.
+- Successful reservation details validation.
+- Display of appropriate success and error notifications.
+
+All seven reservation testing cases passed.
+
+### Learning
+
+This activity helped improve understanding of client-side validation, DOM manipulation, event handling, and communication between JavaScript controllers and models.
+
+It also demonstrated the importance of maintaining consistent data structures across MVC components and providing clear feedback when users enter invalid information.
+
+### Limitations
+
+The reservation module still performs client-side validation only. Reservation information is not permanently stored in a database, and actual reservation availability and confirmation still require backend integration.
+
+### Result
+
+The reservation form validation improvements were successfully implemented and tested. All seven testing cases passed in the local browser environment. The changes are ready for Git review and preparation for integration.

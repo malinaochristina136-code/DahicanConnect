@@ -247,7 +247,10 @@ body {
     line-height: 1.7;
 }
 
-#formMessage:not(:empty) {
+/* Form notification */
+
+#formMessage {
+    display: none;
     padding: 15px;
     margin-top: 18px;
     border-radius: 8px;
@@ -255,15 +258,48 @@ body {
     line-height: 1.6;
 }
 
+#formMessage:not(:empty) {
+    display: block;
+}
+
 .message-success {
     background: #e3f3e9;
     color: #21633c;
+    border: 1px solid #b9dfc5;
 }
 
 .message-error {
     background: #fce8e8;
     color: #9b2525;
+    border: 1px solid #f2c5c5;
 }
+
+/* Individual field validation */
+
+.input-error {
+    border-color: #dc4444 !important;
+    background: #fffafa !important;
+}
+
+.input-error:focus {
+    border-color: #dc4444 !important;
+    box-shadow: 0 0 0 3px rgba(220, 68, 68, 0.12) !important;
+}
+
+.field-error {
+    display: block;
+    color: #c62828;
+    font-size: 12px;
+    line-height: 1.5;
+    margin-top: 2px;
+}
+
+.agreement .input-error {
+    outline: 2px solid #dc4444;
+    outline-offset: 3px;
+}
+
+/* Footer */
 
 .booking-footer {
     padding: 25px;
