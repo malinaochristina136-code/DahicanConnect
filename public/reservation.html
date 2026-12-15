@@ -5,6 +5,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+    <meta name="description"
+          content="Reserve your surfing experience in Dahican, Mati City.">
+
     <title>Reservation | DahicanConnect</title>
 
     <link rel="stylesheet" href="css/style.css">
@@ -43,7 +46,7 @@
                 <h2>Reservation details</h2>
                 <p class="muted">Complete the information below.</p>
 
-                <form id="reservationForm">
+                <form id="reservationForm" novalidate>
 
                     <div class="form-group">
                         <label for="packageId">Surfing package</label>
@@ -54,22 +57,29 @@
 
                     <div class="form-group">
                         <label for="fullName">Full name</label>
-                        <input type="text" id="fullName"
-                            placeholder="Enter your full name"
-                            maxlength="100" required>
+                        <input type="text"
+                               id="fullName"
+                               placeholder="Enter your full name"
+                               maxlength="100"
+                               required>
                     </div>
 
                     <div class="form-group">
                         <label for="email">Email address</label>
-                        <input type="email" id="email"
-                            placeholder="you@example.com" required>
+                        <input type="email"
+                               id="email"
+                               placeholder="you@example.com"
+                               required>
                     </div>
 
                     <div class="form-group">
                         <label for="phone">Contact number</label>
-                        <input type="tel" id="phone"
-                            placeholder="09XXXXXXXXX"
-                            pattern="09[0-9]{9}" required>
+                        <input type="tel"
+                               id="phone"
+                               placeholder="09XXXXXXXXX"
+                               maxlength="11"
+                               inputmode="numeric"
+                               required>
                     </div>
 
                     <div class="form-row">
@@ -78,8 +88,10 @@
                             <label for="reservationDate">
                                 Preferred date
                             </label>
+
                             <input type="date"
-                                id="reservationDate" required>
+                                   id="reservationDate"
+                                   required>
                         </div>
 
                         <div class="form-group">
@@ -105,21 +117,29 @@
                         <label for="participants">
                             Number of participants
                         </label>
-                        <input type="number" id="participants"
-                            min="1" max="10" value="1" required>
+
+                        <input type="number"
+                               id="participants"
+                               min="1"
+                               max="10"
+                               value="1"
+                               required>
                     </div>
 
                     <div class="form-group">
                         <label for="notes">
                             Additional notes (optional)
                         </label>
-                        <textarea id="notes" rows="4"
-                            maxlength="500"
-                            placeholder="Any special requests?"></textarea>
+
+                        <textarea id="notes"
+                                  rows="4"
+                                  maxlength="500"
+                                  placeholder="Any special requests?"></textarea>
                     </div>
 
                     <label class="agreement">
                         <input type="checkbox" id="agreement" required>
+
                         <span>
                             I understand that reservations are subject
                             to availability, weather conditions,
@@ -132,7 +152,11 @@
                     </button>
 
                     <div id="formMessage"
-                        role="status" aria-live="polite"></div>
+                         role="status"
+                         aria-live="polite"
+                         class="form-message"
+                         style="display: none;">
+                    </div>
 
                 </form>
 
@@ -143,10 +167,14 @@
                 <h2>Booking summary</h2>
 
                 <img id="summaryImage"
-                    alt="Selected surfing package" hidden>
+                     alt="Selected surfing package"
+                     hidden>
 
                 <h3 id="summaryName">No package selected</h3>
-                <p id="summaryDuration">Select a package to continue.</p>
+
+                <p id="summaryDuration">
+                    Select a package to continue.
+                </p>
 
                 <div class="summary-row">
                     <span>Price per participant</span>
