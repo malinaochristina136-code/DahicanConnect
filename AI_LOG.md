@@ -178,3 +178,149 @@ The reservation interface was successfully
 displayed and the reported functionality
 tests passed. The module is ready for
 integration into the main branch after review.
+
+
+## Activity 3 — MVC Architecture
+
+**Contributor:** Reynand Argallon
+**AI Tool:** ChatGPT
+
+### AI Interaction — MVC Architecture Planning
+
+**Prompt:**
+How can we restructure DahicanConnect using the
+Model-View-Controller architecture with vanilla JavaScript?
+
+**AI Assistance:**
+ChatGPT suggested separating data management, user
+interface rendering, and application control into
+Models, Views, and Controllers.
+
+**Implementation:**
+The project was reorganized into models, views,
+and controllers directories under public/js.
+
+### AI Interaction — Model Implementation
+
+**Prompt:**
+Help implement the package and reservation models
+using reusable JavaScript functions.
+
+**AI Assistance:**
+ChatGPT provided guidance on package retrieval,
+category filtering, currency formatting, reservation
+validation, and total price calculation.
+
+**Files:**
+- public/js/models/packageModel.js
+- public/js/models/reservationModel.js
+
+### AI Interaction — View Implementation
+
+**Prompt:**
+How can we separate DOM manipulation and interface
+rendering from the application logic?
+
+**AI Assistance:**
+ChatGPT suggested reusable functions for displaying
+package cards, package details, reservation summaries,
+and validation messages.
+
+**Files:**
+- public/js/views/packageView.js
+- public/js/views/reservationView.js
+
+### AI Interaction — Controller Implementation
+
+**Prompt:**
+Help connect the Models and Views through JavaScript
+Controllers while maintaining existing functionality.
+
+**AI Assistance:**
+ChatGPT provided guidance on handling user events,
+retrieving model data, updating the interface, and
+processing reservation form submissions.
+
+**Files:**
+- public/js/controllers/packageController.js
+- public/js/controllers/reservationController.js
+
+### AI Interaction — JavaScript Refactoring
+
+**Prompt:**
+How can we refactor the existing JavaScript entry
+points to initialize the MVC Controllers?
+
+**AI Assistance:**
+ChatGPT suggested using ES6 imports and initialization
+functions instead of keeping all application logic
+inside the original JavaScript files.
+
+**Files:**
+- public/js/packages.js
+- public/js/package-details.js
+- public/js/reservation.js
+
+### AI Interaction — HTML Integration
+
+**Prompt:**
+Verify whether the HTML script tags are compatible
+with the MVC architecture.
+
+**AI Assistance:**
+ChatGPT reviewed the HTML script tags and confirmed
+the use of type="module" for JavaScript entry points
+that depend on ES6 imports. It also identified
+inconsistent equipment rental navigation links.
+
+**Implementation:**
+The script tags were retained, and equipment navigation
+links were updated to use category filtering.
+
+### AI Interaction — Debugging Reservation Controller
+
+**Prompt:**
+Why is the reservation dropdown empty and why is
+the booking summary not updating after MVC refactoring?
+
+**AI Assistance:**
+ChatGPT reviewed the browser console error and the
+reservation source code. It identified extra return
+and closing brace statements in reservationController.js.
+
+**Resolution:**
+The duplicate statements were removed. The validation
+logic was corrected to handle error messages and null
+values returned by the reservation model.
+
+**Verification:**
+The corrected controller passed the Node.js syntax
+check. The reservation page successfully loaded its
+package information after local synchronization.
+
+### AI Interaction — MVC Functionality Testing
+
+**Prompt:**
+Provide a testing procedure to verify the reservation
+module after correcting the MVC implementation.
+
+**AI Assistance:**
+ChatGPT provided test cases for package selection,
+automatic price calculation, date and time updates,
+form validation, and successful submission messages.
+
+**Result:**
+Reservation tests were reported as successful after
+the syntax correction and local browser testing.
+
+**Human Verification:**
+The team reviewed the AI-generated suggestions,
+performed local testing, and corrected identified
+errors before preparing the changes for integration.
+
+**Limitations:**
+The reservation module is currently a frontend
+prototype. Actual database storage, authentication,
+and server-side processing will be implemented in
+later activities.
+
