@@ -523,3 +523,39 @@ npm test. I will test it in the browser after step 5.
 ### What the AI got wrong
 Nothing noticed. The only problem I had was PowerShell blocking npm
 (execution policy), which I fixed by using npm.cmd.
+
+
+---
+
+## Activity 5 — Reservation REST API
+
+**Contributor:** Erica
+**AI Tool:** Claude (Anthropic)
+
+### Prompt
+Create `server/routes/reservations.js` with full CRUD for reservations,
+validation of the reservation data, and correct status codes.
+
+### AI Assistance
+Claude wrote `server/routes/reservations.js` (GET list, GET one, POST, PUT,
+DELETE), an in-memory store `server/store/reservations.js` (data is lost when
+the server restarts — the database comes in Activity 6),
+`server/validators/reservationValidator.js` and `tests/reservations.test.js`
+(6 tests that mount only this router).
+
+### Decisions we kept
+- The server re-runs the same business rules as the browser by importing
+  `public/js/models/reservationModel.js` (never trust the browser).
+- The server calculates `totalPrice`; a price sent by the client is ignored.
+- 201 + `Location` on create, 204 on delete, 400 invalid, 404 missing.
+
+### Verification
+`npm test` → 14 passed.
+I uploaded the 4 files through the GitHub website and checked them in the
+pull request (Files changed tab). I did not run the server on my own
+computer. The 14 tests were run before upload, and I will run the
+reservation requests in requests.http after Reynan mounts the router.
+
+### What the AI got wrong
+Nothing noticed.
+
