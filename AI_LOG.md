@@ -454,3 +454,39 @@ I ran the site in Live Server on Chrome. The package cards loaded, the filter bu
 First version of the controller read the time label with
 `document.querySelector` — DOM code inside a controller. Caught in
 review and moved into `ReservationFormView.getValues()`.
+
+---
+
+## Activity 5 — Express server setup
+
+**Contributor:** Reynan
+**AI Tool:** Claude (Anthropic)
+
+### Prompt
+Our `package.json` was overwritten with the contents of `server.js`
+(npm said ENOENT / invalid JSON) and there was a stray file called
+`ntent package.json`. Fix it, then set up an Express server (ES modules)
+that serves the front end, has a request logger, a 404 handler and an
+error handler.
+
+### AI Assistance
+Claude wrote a valid `package.json` ("type": "module", start/dev/test
+scripts, express), `server.js`, `server/app.js` (`createApp()` so tests can
+start it on a random port), the logger, 404, error-handler and
+`asyncHandler` middleware, and `tests/server.test.js` (4 tests).
+
+### Decisions we kept
+- Middleware order is logger → json → static → routers → API 404 → error
+  handler (the error handler must be last).
+- The stray `ntent package.json` is simply not committed.
+
+### Verification
+`npm test` → 4 passed.
+I uploaded the 9 files through the GitHub website and checked them in the
+pull request (Files changed tab). I did not run the server on my own
+computer. The 4 tests were run by Claude before I uploaded, and Tina will
+run npm install and npm test after the merge to confirm.
+
+### What the AI got wrong
+`"test": "node --test tests/"` fails on Node 22 (it treats the folder as a
+module). Fixed with the glob `tests/*.test.js`.
