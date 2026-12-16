@@ -635,4 +635,43 @@ Claude's first test users also had one-letter names, which the API rejects
 were changed.
 
 
+---
+
+## Activity 6 — Authentication endpoints (bcrypt + JWT) and ownership
+
+**Contributor:** Erica
+**AI Tool:** Claude (Anthropic)
+
+### Prompt
+Add register and login with hashed passwords, protect the reservation routes
+with a token, store reservations in the database, and answer 403 when a user
+touches someone else's reservation.
+
+### AI Assistance
+Claude wrote `server/routes/auth.js` (register, login, me),
+`server/middleware/auth.js` (`requireAuth`, `requireRole`), a database
+version of `server/store/reservations.js`, ownership checks and an
+admin-only status route in `server/routes/reservations.js`, and
+`tests/api.test.js` (12 tests that replace the earlier reservation and
+integration tests). It used `bcryptjs` (pure JavaScript, no Windows build
+tools) and `jsonwebtoken`.
+
+### Decisions we kept
+- The user ID comes from the signed token, never from the request body.
+- Login gives the same 401 message for a wrong password and for an unknown
+  email, and runs bcrypt in both cases.
+- Registration ignores any `role` sent by the client.
+- Without `JWT_SECRET` in `.env` the server refuses to start.
+
+### Verification
+`npm test` → 26 passed (user A cannot read/edit/delete user B → 403, forged
+token → 401, password stored as a bcrypt hash).
+I uploaded the files through the GitHub website. I did not create a .env or run requests.http on my own computer. The 26 tests were run before upload; Tina will run npm test after the merge.
+
+### What the AI got wrong
+Our own tests registered users named "A", "B", "C", but the API (rightly)
+requires a name of at least 2 characters, so three tests failed. The bug
+was in the test data, not the server.
+
+
 
