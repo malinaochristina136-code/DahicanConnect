@@ -417,3 +417,40 @@ The reservation module still performs client-side validation only. Reservation i
 ### Result
 
 The reservation form validation improvements were successfully implemented and tested. All seven testing cases passed in the local browser environment. The changes are ready for Git review and preparation for integration.
+
+---
+
+## Activity 4 — Consolidation and Review (MVC clean-up)
+
+**Contributor:** Tina
+**AI Tool:** Claude (Anthropic)
+
+### Prompt
+Review the whole front end against the Activity 3/4 rules (base View
+class, publisher–subscriber, no DOM in logic, no model calls in views,
+no stray globals) and fix what you find.
+
+### AI Assistance
+Claude audited the code and listed the problems. It then rewrote the
+views as classes extending `View`, moved formatting into
+`helpers/format.js`, added `model.js` for state and merged the two
+validation code paths into `validateReservationFields`.
+
+### Problems found (see documentation, section 6.3)
+- `reservationView.js` and `packageView.js` were not used by the
+  reservation controller, which edited the DOM itself.
+- Views imported `formatPrice` / `formatDate` from the models.
+- Validation existed twice (controller and model).
+- Prices in the summary used `toFixed`, not `Intl.NumberFormat`.
+- `main.js` was loaded as a classic script (global constants).
+- Duration was shown as "60" without a unit.
+
+### Verification
+Headless-browser run: package list, filter, search, details page,
+price recalculation and 6 inline errors on an empty submit all worked.
+I ran the site in Live Server on Chrome. The package cards loaded, the filter buttons and the search box worked, and the details page and reservation page showed the right package and price. I also submitted the reservation form empty and saw an error message under each required field.
+
+### What the AI got wrong
+First version of the controller read the time label with
+`document.querySelector` — DOM code inside a controller. Caught in
+review and moved into `ReservationFormView.getValues()`.

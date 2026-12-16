@@ -1,84 +1,61 @@
+import * as model from '../model.js';
+import packageListView from '../views/PackageListView.js';
+import packageDetailsView from '../views/PackageDetailsView.js';
 
-import * as packageModel from '../models/packageModel.js';
-
-import {
-    renderPackages,
-    updateActiveFilter,
-    getSearchKeyword,
-    renderPackageDetails
-} from '../views/packageView.js';
-
-// Initialize package listing page
-export function initPackagesPage() {
-
-    const params =
-        new URLSearchParams(window.location.search);
-
-    const requestedCategory =
-        params.get('category');
-
-    let selectedCategory =
-        ['Lesson', 'Rental'].includes(requestedCategory)
-            ? requestedCategory
-            : 'All';
-
-    const filterButtons =
-        document.querySelectorAll('.filter-btn');
-
-    const searchInput =
-        document.querySelector('#packageSearch');
-
-    // Coordinate model and view
-    function refreshPackages() {
-
-        const keyword = getSearchKeyword();
-
-        const filteredPackages =
-            packageModel.filterPackages(
-                selectedCategory,
-                keyword
-            );
-
-        renderPackages(filteredPackages);
-    }
-
-    // Handle category selection
-    filterButtons.forEach(button => {
-
-        button.addEventListener('click', () => {
-
-            selectedCategory =
-                button.dataset.category;
-
-            updateActiveFilter(selectedCategory);
-
-            refreshPackages();
-        });
-    });
-
-    // Handle package search
-    searchInput?.addEventListener(
-        'input',
-        refreshPackages
-    );
-
-    // Initial page rendering
-    updateActiveFilter(selectedCategory);
-
-    refreshPackages();
+// Subscriber: filter buttons
+function controlFilter(category) {
+    model.setFilter({ category });
+    packageListView.updateActiveFilter(category);
+    showPackages();
 }
 
-// Initialize package details page
-export function initPackageDetailsPage() {
+// Subscriber: search box
+function controlSearch(keyword) {
+    model.setFilter({ keyword });
+    showPackages();
+}
 
-    const params =
-        new URLSearchParams(window.location.search);
+function showPackages() {
+    const items = model.getFilteredPackages();
+    packageListView.render(items);
+    packageListView.renderCount(items.length);
+}
 
-    const packageId =
-        Number(params.get('id'));
+// Initialize the package listing page
+export async function initPackagesPage() {
+    const requested =
+        new URLSearchParams(window.location.search).get('category');
 
-    const selectedPackage =
-        packageModel.getPackageById(packageId);
+    const category =
+        ['Lesson', 'Rental'].includes(requested) ? requested : 'All';
 
-    renderPackageDetails(selectedPackage);
+    packageListView.renderSpinner();
+
+    try {
+        await model.loadPackages();
+    } catch (error) {
+        packageListView.renderError(error.message);
+        return;
+    }
+
+    model.setFilter({ category });
+    packageListView.updateActiveFilter(category);
+    packageListView.addHandlerFilter(controlFilter);
+    packageListView.addHandlerSearch(controlSearch);
+    showPackages();
+}
+
+// Initialize the package details page
+export async function initPackageDetailsPage() {
+    const id =
+        Number(new URLSearchParams(window.location.search).get('id'));
+
+    packageDetailsView.renderSpinner();
+
+    try {
+        await model.loadPackages();
+        packageDetailsView.render(model.getPackage(id));
+    } catch (error) {
+        packageDetailsView.renderError(error.message);
+    }
 }

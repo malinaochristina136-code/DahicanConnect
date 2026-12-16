@@ -1,0 +1,65 @@
+// Application state (the "M" in MVC).
+// Controllers read and change the state only through the
+// functions exported here. Views never import this file.
+
+import { packages as samplePackages } from './data.js';
+import * as packageModel from './models/packageModel.js';
+import * as reservationModel from './models/reservationModel.js';
+
+export const state = {
+    packages: [],
+    category: 'All',
+    keyword: '',
+    selectedPackage: null
+};
+
+// Load the packages into the state
+export async function loadPackages() {
+    state.packages = [...samplePackages];
+}
+
+// Remember the active category and search keyword
+export function setFilter({ category, keyword }) {
+    if (category !== undefined) state.category = category;
+    if (keyword !== undefined) state.keyword = keyword;
+}
+
+// Packages that match the active filter
+export const getFilteredPackages = () =>
+    packageModel.filterPackages(
+        state.packages,
+        state.category,
+        state.keyword
+    );
+
+// Package for a given ID, or null
+export const getPackage = id =>
+    packageModel.findPackageById(state.packages, id) ?? null;
+
+// Remember which package the visitor selected
+export function selectPackage(id) {
+    state.selectedPackage = getPackage(id);
+    return state.selectedPackage;
+}
+
+// Values shown in the booking summary
+export function getSummary(count) {
+    const quantity = Number(count) || 1;
+    const price = state.selectedPackage?.price ?? 0;
+
+    return {
+        selectedPackage: state.selectedPackage,
+        count: quantity,
+        price,
+        total: reservationModel.calculateTotal(price, quantity)
+    };
+}
+
+// Validate the form values against the business rules
+export const validateDraft = values =>
+    reservationModel.validateReservationFields({
+        ...values,
+        selectedPackage: state.selectedPackage
+    });
+
+export const getToday = () => reservationModel.getLocalDate();
