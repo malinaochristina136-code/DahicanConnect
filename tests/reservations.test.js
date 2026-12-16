@@ -1,3 +1,5 @@
+import './helpers/setup.js';
+import { seedPackages } from './helpers/seedPackages.js';
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import express from 'express';
@@ -9,6 +11,7 @@ let server;
 let base;
 
 before(async () => {
+    seedPackages();
     const app = express();
     app.use(express.json());
     app.use('/api/reservations', reservationRoutes);

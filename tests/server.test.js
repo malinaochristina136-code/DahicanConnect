@@ -1,3 +1,4 @@
+import './helpers/setup.js';
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { createApp } from '../server/app.js';

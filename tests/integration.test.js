@@ -1,3 +1,5 @@
+import './helpers/setup.js';
+import { seedPackages } from './helpers/seedPackages.js';
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { createApp } from '../server/app.js';
@@ -7,6 +9,7 @@ let server;
 let base;
 
 before(async () => {
+    seedPackages();
     server = createApp().listen(0);
     await new Promise(resolve => server.once('listening', resolve));
     base = `http://localhost:${server.address().port}/api`;
