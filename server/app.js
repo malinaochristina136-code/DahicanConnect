@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { requestLogger } from './middleware/logger.js';
 import { apiNotFound } from './middleware/notFound.js';
 import { errorHandler } from './middleware/errorHandler.js';
+import authRoutes from './routes/auth.js';
 import packageRoutes from './routes/packages.js';
 import reservationRoutes from './routes/reservations.js';
 
@@ -31,7 +32,8 @@ export function createApp() {
         });
     });
 
-    app.use('/api/packages', packageRoutes);       // 4. routers
+    app.use('/api/auth', authRoutes);              // 4. routers
+    app.use('/api/packages', packageRoutes);
     app.use('/api/reservations', reservationRoutes);
 
     app.use('/api', apiNotFound);    // 5. unknown /api path -> 404
