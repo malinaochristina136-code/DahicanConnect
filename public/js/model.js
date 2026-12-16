@@ -2,7 +2,7 @@
 // Controllers read and change the state only through the
 // functions exported here. Views never import this file.
 
-import { packages as samplePackages } from './data.js';
+import * as api from './api.js';
 import * as packageModel from './models/packageModel.js';
 import * as reservationModel from './models/reservationModel.js';
 
@@ -13,9 +13,27 @@ export const state = {
     selectedPackage: null
 };
 
-// Load the packages into the state
+// Load the packages from the REST API into the state
 export async function loadPackages() {
-    state.packages = [...samplePackages];
+    const { data } = await api.get('/packages');
+    state.packages = data;
+}
+
+// Send a new reservation to the server
+export async function createReservation(values) {
+    const { data } = await api.post('/reservations', {
+        packageId: Number(values.packageId),
+        fullName: values.fullName,
+        email: values.email,
+        phone: values.phone,
+        participants: values.count,
+        date: values.date,
+        time: values.time,
+        notes: values.notes,
+        agreement: values.agreement
+    });
+
+    return data;
 }
 
 // Remember the active category and search keyword

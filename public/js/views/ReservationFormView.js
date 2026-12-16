@@ -10,7 +10,11 @@ const FIELD_IDS = {
     date: 'reservationDate',
     time: 'reservationTime',
     count: 'participants',
-    agreement: 'agreement'
+    agreement: 'agreement',
+    // keys used by the server's error messages
+    packageId: 'packageId',
+    participants: 'participants',
+    notes: 'notes'
 };
 
 // Reservation form. The form markup is static HTML, so this view

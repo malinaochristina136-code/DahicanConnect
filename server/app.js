@@ -5,6 +5,8 @@ import { fileURLToPath } from 'node:url';
 import { requestLogger } from './middleware/logger.js';
 import { apiNotFound } from './middleware/notFound.js';
 import { errorHandler } from './middleware/errorHandler.js';
+import packageRoutes from './routes/packages.js';
+import reservationRoutes from './routes/reservations.js';
 
 const publicDir = path.join(
     path.dirname(fileURLToPath(import.meta.url)),
@@ -29,7 +31,8 @@ export function createApp() {
         });
     });
 
-    // 4. routers are mounted here (added during integration)
+    app.use('/api/packages', packageRoutes);       // 4. routers
+    app.use('/api/reservations', reservationRoutes);
 
     app.use('/api', apiNotFound);    // 5. unknown /api path -> 404
     app.use(errorHandler);           // 6. error handler is always last
