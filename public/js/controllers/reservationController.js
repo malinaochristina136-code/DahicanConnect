@@ -25,7 +25,7 @@ function controlChange(fieldId) {
 }
 
 // Subscriber: form submitted
-function controlSubmit() {
+async function controlSubmit() {
     formView.clearMessage();
 
     const values = refreshSummary();
@@ -40,10 +40,24 @@ function controlSubmit() {
         return;
     }
 
-    formView.showMessage(
-        'success',
-        'Your reservation details are valid! This is a frontend demonstration only. No reservation has been saved or confirmed.'
-    );
+    formView.renderSpinner();
+
+    try {
+        const saved = await model.createReservation(values);
+
+        formView.reset();
+        refreshSummary();
+        formView.showMessage(
+            'success',
+            `Reservation #${saved.id} was saved with status "${saved.status}". The provider will confirm it.`
+        );
+    } catch (error) {
+        // The server re-validates: show its field errors if it sent any
+        if (error.errors) formView.showErrors(error.errors);
+        formView.showMessage('error', error.message);
+    } finally {
+        formView.setBusy(false);
+    }
 }
 
 // Initialize the reservation page

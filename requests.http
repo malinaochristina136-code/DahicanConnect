@@ -1,0 +1,95 @@
+### DahicanConnect API tests (VS Code "REST Client" extension)
+### Start the server first: npm run dev
+@base = http://localhost:3000/api
+
+### Health check -> 200
+GET {{base}}
+
+### List packages -> 200
+GET {{base}}/packages
+
+### One package -> 200
+GET {{base}}/packages/1
+
+### Missing package -> 404
+GET {{base}}/packages/999
+
+### Invalid package ID -> 400
+GET {{base}}/packages/abc
+
+### Create reservation -> 201
+POST {{base}}/reservations
+Content-Type: application/json
+
+{
+  "packageId": 1,
+  "fullName": "Ana Reyes",
+  "email": "ana@example.com",
+  "phone": "09123456789",
+  "participants": 2,
+  "date": "2099-01-10",
+  "time": "08:00",
+  "notes": "First time surfing",
+  "agreement": true
+}
+
+### Invalid reservation -> 400 with field errors
+POST {{base}}/reservations
+Content-Type: application/json
+
+{
+  "packageId": 1,
+  "fullName": "A",
+  "email": "not-an-email",
+  "phone": "123",
+  "participants": 99,
+  "date": "2020-01-01",
+  "time": "",
+  "agreement": false
+}
+
+### Malformed JSON -> 400
+POST {{base}}/reservations
+Content-Type: application/json
+
+{ broken
+
+### List reservations -> 200
+GET {{base}}/reservations
+
+### One reservation -> 200 (use an ID returned above)
+GET {{base}}/reservations/1
+
+### Missing reservation -> 404
+GET {{base}}/reservations/9999
+
+### Update reservation -> 200
+PUT {{base}}/reservations/1
+Content-Type: application/json
+
+{
+  "packageId": 2,
+  "fullName": "Ana Reyes",
+  "email": "ana@example.com",
+  "phone": "09123456789",
+  "participants": 3,
+  "date": "2099-01-11",
+  "time": "09:00",
+  "notes": "",
+  "agreement": true
+}
+
+### Update missing reservation -> 404
+PUT {{base}}/reservations/9999
+Content-Type: application/json
+
+{ "packageId": 1 }
+
+### Delete reservation -> 204
+DELETE {{base}}/reservations/1
+
+### Delete it again -> 404
+DELETE {{base}}/reservations/1
+
+### Unknown API route -> 404
+GET {{base}}/unknown

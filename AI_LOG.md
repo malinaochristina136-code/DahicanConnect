@@ -559,3 +559,41 @@ reservation requests in requests.http after Reynan mounts the router.
 ### What the AI got wrong
 Nothing noticed.
 
+---
+
+## Activity 5 — Final integration (routes mounted, front end uses fetch)
+
+**Contributor:** Reynan
+**AI Tool:** Claude (Anthropic)
+
+### Prompt
+Mount the package and reservation routers, test all endpoints together,
+write `requests.http`, and make the front-end model load packages and save
+reservations through the REST API with fetch.
+
+### AI Assistance
+Claude mounted both routers in `server/app.js`, wrote `requests.http`
+(success and failure cases), `tests/integration.test.js`, and
+`public/js/api.js` (one fetch wrapper). It changed `model.js` to call the
+API and the reservation controller to POST the form and show the saved ID
+and the server's field errors.
+
+### Decisions we kept
+- All server errors are turned into JavaScript errors in `api.js`, so a
+  controller only needs one try/catch.
+- Package data now comes from `/api/packages`, not `data.js`.
+
+### Verification
+`npm test` → 16 passed. A headless browser submitted a valid reservation and
+got "Reservation #1 was saved".
+I uploaded the 7 files through the GitHub website and checked them in the
+pull request. I did not run requests.http or the server on my own computer.
+The 16 tests were run before upload; Tina or Erica will run npm test after
+the merge to confirm.
+
+### What the AI got wrong
+The server names the participant field `participants` but the form
+validation uses the key `count`; the first version could not show server
+errors under that field. Added alias keys in `ReservationFormView`.
+
+
