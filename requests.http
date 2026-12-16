@@ -2,6 +2,8 @@
 ### Start the server first: npm run dev
 @base = http://localhost:3000/api
 
+### Run `npm run seed` once first. Sample accounts are listed in the docs.
+
 ### Health check -> 200
 GET {{base}}
 
@@ -17,79 +19,141 @@ GET {{base}}/packages/999
 ### Invalid package ID -> 400
 GET {{base}}/packages/abc
 
+### Register -> 201 (returns a token)
+POST {{base}}/auth/register
+Content-Type: application/json
+
+{ "name": "Cara Lim", "email": "cara@example.com", "password": "Password123" }
+
+### Register with an existing email -> 409
+POST {{base}}/auth/register
+Content-Type: application/json
+
+{ "name": "Cara Lim", "email": "cara@example.com", "password": "Password123" }
+
+### Register with bad data -> 400
+POST {{base}}/auth/register
+Content-Type: application/json
+
+{ "name": "C", "email": "nope", "password": "123" }
+
+### Login -> 200 (the token is saved for the next requests)
+# @name login
+POST {{base}}/auth/login
+Content-Type: application/json
+
+{ "email": "ana@dahican.test", "password": "Surfer12345" }
+
+###
+@token = {{login.response.body.token}}
+
+### Wrong password -> 401
+POST {{base}}/auth/login
+Content-Type: application/json
+
+{ "email": "ana@dahican.test", "password": "wrong" }
+
+### Who am I -> 200
+GET {{base}}/auth/me
+Authorization: Bearer {{token}}
+
+### Reservations without a token -> 401
+GET {{base}}/reservations
+
+### My reservations -> 200 (only Ana's)
+GET {{base}}/reservations
+Authorization: Bearer {{token}}
+
 ### Create reservation -> 201
 POST {{base}}/reservations
+Authorization: Bearer {{token}}
 Content-Type: application/json
 
 {
-  "packageId": 1,
-  "fullName": "Ana Reyes",
-  "email": "ana@example.com",
-  "phone": "09123456789",
-  "participants": 2,
-  "date": "2099-01-10",
-  "time": "08:00",
-  "notes": "First time surfing",
-  "agreement": true
+  "packageId": 1, "fullName": "Ana Reyes", "email": "ana@dahican.test",
+  "phone": "09171234567", "participants": 2, "date": "2099-01-10",
+  "time": "08:00", "notes": "", "agreement": true
 }
 
 ### Invalid reservation -> 400 with field errors
 POST {{base}}/reservations
+Authorization: Bearer {{token}}
 Content-Type: application/json
 
-{
-  "packageId": 1,
-  "fullName": "A",
-  "email": "not-an-email",
-  "phone": "123",
-  "participants": 99,
-  "date": "2020-01-01",
-  "time": "",
-  "agreement": false
-}
+{ "packageId": 1, "fullName": "A", "email": "x", "phone": "1",
+  "participants": 99, "date": "2020-01-01", "time": "", "agreement": false }
 
-### Malformed JSON -> 400
-POST {{base}}/reservations
-Content-Type: application/json
-
-{ broken
-
-### List reservations -> 200
-GET {{base}}/reservations
-
-### One reservation -> 200 (use an ID returned above)
+### Read Ana's reservation (seed ID 1) -> 200
 GET {{base}}/reservations/1
+Authorization: Bearer {{token}}
+
+### Read Ben's reservation (seed ID 3) as Ana -> 403
+GET {{base}}/reservations/3
+Authorization: Bearer {{token}}
+
+### Edit Ben's reservation as Ana -> 403
+PUT {{base}}/reservations/3
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "packageId": 1, "fullName": "Hacked", "email": "ana@dahican.test",
+  "phone": "09171234567", "participants": 1, "date": "2099-01-10",
+  "time": "08:00", "agreement": true }
+
+### Delete Ben's reservation as Ana -> 403
+DELETE {{base}}/reservations/3
+Authorization: Bearer {{token}}
+
+### Update Ana's own reservation (ID 2) -> 200
+PUT {{base}}/reservations/2
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "packageId": 4, "fullName": "Ana Reyes", "email": "ana@dahican.test",
+  "phone": "09171234567", "participants": 2, "date": "2099-02-01",
+  "time": "13:00", "notes": "two boards", "agreement": true }
 
 ### Missing reservation -> 404
 GET {{base}}/reservations/9999
+Authorization: Bearer {{token}}
 
-### Update reservation -> 200
-PUT {{base}}/reservations/1
+### Delete Ana's own reservation (ID 2) -> 204
+DELETE {{base}}/reservations/2
+Authorization: Bearer {{token}}
+
+### Customer tries admin status change -> 403
+PATCH {{base}}/reservations/1/status
+Authorization: Bearer {{token}}
 Content-Type: application/json
 
-{
-  "packageId": 2,
-  "fullName": "Ana Reyes",
-  "email": "ana@example.com",
-  "phone": "09123456789",
-  "participants": 3,
-  "date": "2099-01-11",
-  "time": "09:00",
-  "notes": "",
-  "agreement": true
-}
+{ "status": "confirmed" }
 
-### Update missing reservation -> 404
-PUT {{base}}/reservations/9999
+### Admin login
+# @name adminLogin
+POST {{base}}/auth/login
 Content-Type: application/json
 
-{ "packageId": 1 }
+{ "email": "admin@dahican.test", "password": "Admin12345" }
 
-### Delete reservation -> 204
-DELETE {{base}}/reservations/1
+###
+@adminToken = {{adminLogin.response.body.token}}
 
-### Delete it again -> 404
-DELETE {{base}}/reservations/1
+### Admin sees every reservation -> 200
+GET {{base}}/reservations
+Authorization: Bearer {{adminToken}}
+
+### Admin confirms a reservation -> 200
+PATCH {{base}}/reservations/3/status
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{ "status": "confirmed" }
+
+### Malformed JSON -> 400
+POST {{base}}/auth/login
+Content-Type: application/json
+
+{ broken
 
 ### Unknown API route -> 404
 GET {{base}}/unknown
