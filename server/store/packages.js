@@ -1,8 +1,9 @@
-import { packages } from '../../public/js/data.js';
+import { db } from '../db.js';
 
-// Package data access. Activity 5 reads the shared sample data;
-// the function names stay the same when the database is added.
-export const listPackages = async () => [...packages];
+// Package data access (SQLite). Same function names as Activity 5.
+export const listPackages = async () =>
+    db.prepare('SELECT * FROM packages ORDER BY id').all();
 
 export const findPackage = async id =>
-    packages.find(item => item.id === Number(id)) ?? null;
+    db.prepare('SELECT * FROM packages WHERE id = ?')
+        .get(Number(id)) ?? null;

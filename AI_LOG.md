@@ -597,3 +597,39 @@ validation uses the key `count`; the first version could not show server
 errors under that field. Added alias keys in `ReservationFormView`.
 
 
+---
+
+## Activity 6 — SQLite database, schema and seed
+
+**Contributor:** Reynan
+**AI Tool:** Claude (Anthropic)
+
+### Prompt
+Replace the data files with a real database with at least two related
+entities, a seed script, and settings kept in `.env`.
+
+### AI Assistance
+Claude proposed SQLite through Node's built-in `node:sqlite` because it
+needs no separate server and no compiling (its first idea, the
+`better-sqlite3` package, tried to build native code and failed on a clean
+install). It wrote `server/db.js` (3 tables with foreign keys, a UNIQUE
+email, CHECK rules), `server/config.js`, `server/seed.js`, the package and
+user data-access files, `.env.example`, and `tests/database.test.js`
+(6 tests). Packages now come from the database.
+
+### Decisions we kept
+- README listed MySQL; we changed to SQLite and updated the README.
+- `PRAGMA foreign_keys = ON`, because SQLite ignores foreign keys otherwise.
+- `npm run seed` deletes existing rows first, so it is safe to run again.
+
+### Verification
+`npm test` → 22 passed (includes "data survives a restart" and a seed run).
+I uploaded the files through the GitHub website. I did not run npm run seed on my own computer. The 22 tests were run before upload.
+
+### What the AI got wrong
+The AI's first setup used `better-sqlite3`, and the install failed. The AI had assumed it would install
+without extra build tools, which was not true for our setup. I only found this out when the tests failed,
+not from the AI warning us beforehand.
+
+
+
