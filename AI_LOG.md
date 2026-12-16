@@ -627,9 +627,12 @@ user data-access files, `.env.example`, and `tests/database.test.js`
 I uploaded the files through the GitHub website. I did not run npm run seed on my own computer. The 22 tests were run before upload.
 
 ### What the AI got wrong
-The AI's first setup used `better-sqlite3`, and the install failed. The AI had assumed it would install
-without extra build tools, which was not true for our setup. I only found this out when the tests failed,
-not from the AI warning us beforehand.
+Claude first suggested the better-sqlite3 package. On a clean install it
+tried to compile native code and the install failed. Claude then switched to
+Node's built-in node:sqlite, which needs no compiling (Node 22.13 or newer).
+Claude's first test users also had one-letter names, which the API rejects
+(names must be at least 2 characters), so the tests failed until the names
+were changed.
 
 
 
