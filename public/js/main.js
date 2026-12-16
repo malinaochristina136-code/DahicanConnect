@@ -1,4 +1,6 @@
 
+// Loaded as an ES module, so these constants are module-scoped
+// (not global variables).
 // Mobile navigation elements
 const menuToggle = document.querySelector('#menuToggle');
 const navLinks = document.querySelector('#navLinks');
