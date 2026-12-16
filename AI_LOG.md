@@ -490,3 +490,36 @@ run npm install and npm test after the merge to confirm.
 ### What the AI got wrong
 `"test": "node --test tests/"` fails on Node 22 (it treats the folder as a
 module). Fixed with the glob `tests/*.test.js`.
+
+---
+
+## Activity 5 — Package REST API
+
+**Contributor:** Tina
+**AI Tool:** Claude (Anthropic)
+
+### Prompt
+Create `server/routes/packages.js` with GET all packages and GET package
+by ID, using express.Router, async/await and the right status codes.
+
+### AI Assistance
+Claude wrote `server/routes/packages.js`, a small data-access file
+`server/store/packages.js` (reads our existing `data.js`, so the route
+does not need to change when we add a database), and
+`tests/packages.test.js` (4 tests that mount only this router).
+
+### Decisions we kept
+- 200 for found, 404 for an unknown ID, 400 for an ID that is not a
+  positive whole number.
+- Responses always look like `{ success, count?, data }`.
+
+### Verification
+`npm test` → 8 passed (4 server + 4 packages).
+The router is not mounted yet (Reynan does that in the integration step),
+so I could not open /api/packages in the browser. I checked the code in
+server/routes/packages.js and the 4 package tests, and they passed with
+npm test. I will test it in the browser after step 5.
+
+### What the AI got wrong
+Nothing noticed. The only problem I had was PowerShell blocking npm
+(execution policy), which I fixed by using npm.cmd.
