@@ -738,4 +738,30 @@ Nothing wrong yet, but the earlier Activity 1 submission had silently missed
 this requirement; it was only found by checking the list line by line.
 
 
+---
+
+## Documentation draft and README
+
+**Contributor:** Reynan
+**AI Tool:** Claude (Anthropic)
+
+### Prompt
+Fill in the instructor's project documentation template using the real
+code, tests and screenshots, and update the README with setup steps.
+
+### AI Assistance
+Claude drafted all 13 sections as a Word file (and a PDF copy), with the
+requirements checklists, API table, data model, authentication flow, setup
+steps and a review table, and rewrote `README.md`.
+
+### Verification
+I uploaded the draft documentation and README through the GitHub website.
+The document is still a draft: the red placeholders (names, section, dates,
+commit links, screenshots, signatures) still have to be filled in by the
+team, and we will rewrite the explanations in our own words before submitting.
+
+### What the AI got wrong
+The first draft said the project used `better-sqlite3`; that package would not
+install on a clean machine, so the code and the document were changed to
+Node's built-in `node:sqlite`.
 
