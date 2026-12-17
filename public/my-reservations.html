@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Reservations | DahicanConnect</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/packages.css">
+    <link rel="stylesheet" href="css/account.css">
+</head>
+<body>
+
+    <header class="dc-header">
+        <nav class="dc-nav">
+            <a href="index.html" class="dc-logo">
+                Dahican<span>Connect.</span>
+            </a>
+
+            <div class="dc-links">
+                <a href="index.html">Home</a>
+                <a href="packages.html">Surf Lessons</a>
+                <a href="packages.html?category=Rental">Equipment</a>
+                <a href="index.html#about">About Us</a>
+            </div>
+
+            <a href="login.html" class="dc-signin">Sign In</a>
+        </nav>
+    </header>
+
+    <main class="package-container">
+        <section class="account-heading">
+            <span class="eyebrow">DAHICANCONNECT</span>
+            <h1>My reservations</h1>
+            <p>Reservations you have made. Only you can see them.</p>
+        </section>
+
+        <div id="reservationList" aria-live="polite"></div>
+    </main>
+
+    <footer class="dc-footer">
+        <p>DahicanConnect &copy; <span id="currentYear"></span></p>
+        <p>Mati City, Davao Oriental, Philippines</p>
+        <small>Academic prototype — sample services and prices.</small>
+    </footer>
+
+    <script type="module" src="js/my-reservations.js"></script>
+    <script type="module" src="js/main.js"></script>
+
+</body>
+</html>

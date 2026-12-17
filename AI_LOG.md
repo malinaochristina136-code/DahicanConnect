@@ -673,5 +673,43 @@ Our own tests registered users named "A", "B", "C", but the API (rightly)
 requires a name of at least 2 characters, so three tests failed. The bug
 was in the test data, not the server.
 
+---
+
+## Activity 6 — Login, register, My reservations and admin screens
+
+**Contributor:** Tina
+**AI Tool:** Claude (Anthropic)
+
+### Prompt
+Build the front end for the login system: registration and login pages with
+client-side form validation, a header that shows who is signed in, a
+reservation form that requires login, a "My reservations" page with cancel,
+and an admin page.
+
+### AI Assistance
+Claude wrote `AuthFormView`, `NavView`, `ReservationListView`, the
+`authController.js` and `reservationListController.js` controllers, the model
+functions for login/register/logout/session restore, token handling in
+`api.js`, and the CSS for the new pages.
+
+### Decisions we kept
+- The token is stored in `localStorage` so `fetch` can send it as
+  `Authorization: Bearer`. Downside: JavaScript on the page can read it
+  (XSS). We escape all server text with `escapeHtml` to reduce that risk.
+- The `?next=` redirect only accepts `page.html` names on our own site.
+- Hiding the admin button is only for convenience; the server enforces roles
+  with `requireRole('admin')`.
+
+### Verification
+`npm test` → 26 passed. Headless browser check by Claude: register →
+reserve → see it in My reservations → cancel → sign out → admin login;
+a customer opening `admin.html` sees "administrators only".
+I created my own .env, ran npm run dev, registered a user, logged in,
+made a reservation and saw it on the My reservations page.
+
+### What the AI got wrong
+The new pages looked unstyled (no header/footer) because the header CSS lives
+in `packages.css`, not `style.css`. Found from a screenshot; fixed by linking
+`packages.css` on the new pages.
 
 
