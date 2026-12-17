@@ -7,12 +7,17 @@ function refreshSummary() {
     const values = formView.getValues();
     const selected = model.selectPackage(values.packageId);
 
-    summaryView.render({
-        ...model.getSummary(values.count),
-        selectedPackage: selected,
-        date: values.date,
-        timeLabel: values.timeLabel
-    });
+    try {
+        summaryView.render({
+            ...model.getSummary(values.count),
+            selectedPackage: selected,
+            date: values.date,
+            timeLabel: values.timeLabel
+        });
+    } catch (error) {
+        // calculateTotal() throws for a quantity outside 1-10
+        formView.showMessage('error', error.message);
+    }
 
     return values;
 }
@@ -29,14 +34,15 @@ async function controlSubmit() {
     formView.clearMessage();
 
     const values = refreshSummary();
-    const errors = model.validateDraft(values);
 
-    if (Object.keys(errors).length > 0) {
-        formView.showErrors(errors);
-        formView.showMessage(
-            'error',
-            'Please check the highlighted fields and correct the information.'
-        );
+    try {
+        model.assertValidDraft(values);
+    } catch (error) {
+        // Only a ValidationError carries field messages
+        if (!error.errors) throw error;
+
+        formView.showErrors(error.errors);
+        formView.showMessage('error', error.message);
         return;
     }
 

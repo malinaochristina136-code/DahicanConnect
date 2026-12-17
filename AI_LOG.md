@@ -765,3 +765,43 @@ The first draft said the project used `better-sqlite3`; that package would not
 install on a clean machine, so the code and the document were changed to
 Node's built-in `node:sqlite`.
 
+---
+
+## Activity 2 / 4 follow-up — rules that throw, UI that catches
+
+**Contributor:** Tina
+**AI Tool:** Claude (Anthropic)
+
+### Prompt
+Check our code against the instructor's rubric. Activity 2 says invalid input
+must throw an error and the UI must catch it. Fix what is missing.
+
+### AI Assistance
+Claude found that our pure functions in `reservationModel.js` only returned
+error objects and never threw. It changed `calculateTotal` to throw a
+`TypeError` (bad price) or `RangeError` (bad quantity), added a
+`ValidationError` class and `assertValidReservation()` that throws it, and
+changed `reservationController.js` to call them inside `try/catch` and show
+the message. It also added `tests/reservationModel.test.js` (6 tests).
+
+### Decisions we kept
+- `validateReservationFields()` still returns an object, because the Express
+  server uses it to build the 400 response. The browser uses the throwing
+  version.
+- A thrown `ValidationError` carries `errors` (one message per field), so the
+  controller can show every field error at once.
+- The functions stay pure: no DOM code, no globals.
+
+### Verification
+`npm test` -> 32 passed (26 before + 6 new). Claude also checked in a headless
+browser: typing 15 participants shows "Participants must be a whole number
+from 1 to 10."; submitting an empty form shows the field errors; a valid form
+still saves.
+I ran npm test and saw 32 passing. I opened the reservation page, typed 15
+in Participants and saw the message "Participants must be a whole number
+from 1 to 10." I also submitted the empty form and saw the field errors.
+
+### What the AI got wrong
+The first version of our Activity 2 code returned error objects and never
+threw, so it did not match the rubric even though the form worked. The AI did
+not notice this until the rubric was compared with the code line by line.

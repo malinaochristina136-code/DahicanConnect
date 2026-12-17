@@ -2,15 +2,32 @@
 // The same file is imported by the Express server, so the
 // browser and the server enforce exactly the same rules.
 
-// Calculate estimated reservation cost
-export const calculateTotal = (price, quantity) =>
-    price * quantity;
-
 // Validate participant quantity
 export const isValidQuantity = quantity =>
     Number.isInteger(quantity) &&
     quantity >= 1 &&
     quantity <= 10;
+
+// Calculate the reservation cost.
+// Throws instead of returning a wrong number: a TypeError for a bad
+// price and a RangeError for a bad quantity. The caller must catch it.
+export function calculateTotal(price, quantity) {
+    if (
+        typeof price !== 'number' ||
+        !Number.isFinite(price) ||
+        price < 0
+    ) {
+        throw new TypeError('Price must be a number that is 0 or more.');
+    }
+
+    if (!isValidQuantity(quantity)) {
+        throw new RangeError(
+            'Participants must be a whole number from 1 to 10.'
+        );
+    }
+
+    return price * quantity;
+}
 
 // Retrieve a local date as YYYY-MM-DD
 export function getLocalDate(now = new Date()) {
@@ -115,4 +132,23 @@ export function validateReservation(details, now = new Date()) {
     );
 
     return firstMessage;
+}
+
+// Thrown when the reservation details break one or more rules.
+// `errors` holds one message per invalid field.
+export class ValidationError extends Error {
+    constructor(errors) {
+        super('Please check the highlighted fields and correct the information.');
+        this.name = 'ValidationError';
+        this.errors = errors;
+    }
+}
+
+// Throw a ValidationError unless every field is valid
+export function assertValidReservation(details, now = new Date()) {
+    const errors = validateReservationFields(details, now);
+
+    if (Object.keys(errors).length > 0) {
+        throw new ValidationError(errors);
+    }
 }
