@@ -463,3 +463,14 @@ button:focus-visible {
 }
 
 .dc-signout:hover { background: var(--cream); }
+
+/* Intro video on the home page */
+.intro-video { text-align: center; }
+.intro-video video {
+    display: block;
+    width: 100%;
+    max-width: 720px;
+    margin: 24px auto 0;
+    border-radius: 12px;
+    background: var(--deep);
+}
