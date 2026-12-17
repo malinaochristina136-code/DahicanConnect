@@ -713,3 +713,29 @@ in `packages.css`, not `style.css`. Found from a screenshot; fixed by linking
 `packages.css` on the new pages.
 
 
+---
+
+## Activity 1 gap — video element with captions
+
+**Contributor:** Erica
+**AI Tool:** Claude (Anthropic)
+
+### Prompt
+Check the project against the Activity 1 checklist and fix what is missing.
+
+### AI Assistance
+Claude found that no page had a `<video>` or `<audio>` element. It made a
+5-second clip from two of our own photos with ffmpeg, a captions file
+(`.vtt`) and a `<video controls>` block with a poster on `index.html`.
+
+### Verification
+I uploaded the 5 files through the GitHub website. I did not play the
+video on my own computer. The clip is a placeholder made from two of our own
+photos; we can replace it with our own footage keeping the same file names.
+
+### What the AI got wrong
+Nothing wrong yet, but the earlier Activity 1 submission had silently missed
+this requirement; it was only found by checking the list line by line.
+
+
+
