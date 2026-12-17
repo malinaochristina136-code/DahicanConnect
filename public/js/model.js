@@ -76,9 +76,10 @@ export function getSummary(count) {
     };
 }
 
-// Validate the form values against the business rules
-export const validateDraft = values =>
-    reservationModel.validateReservationFields({
+// Check the form values against the business rules.
+// Throws a ValidationError (with an `errors` object) when invalid.
+export const assertValidDraft = values =>
+    reservationModel.assertValidReservation({
         ...values,
         selectedPackage: state.selectedPackage
     });
