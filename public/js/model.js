@@ -3,6 +3,7 @@
 // functions exported here. Views never import this file.
 
 import * as api from './api.js';
+import { setToken, getToken } from './api.js';
 import * as packageModel from './models/packageModel.js';
 import * as reservationModel from './models/reservationModel.js';
 
@@ -10,7 +11,9 @@ export const state = {
     packages: [],
     category: 'All',
     keyword: '',
-    selectedPackage: null
+    selectedPackage: null,
+    user: null,
+    reservations: []
 };
 
 // Load the packages from the REST API into the state
@@ -81,3 +84,64 @@ export const validateDraft = values =>
     });
 
 export const getToday = () => reservationModel.getLocalDate();
+
+// ---------- Authentication ----------
+
+// Ask the server who owns the stored token (if there is one)
+export async function restoreSession() {
+    if (!getToken()) return null;
+
+    try {
+        const { user } = await api.get('/auth/me');
+        state.user = user;
+    } catch {
+        // expired or invalid token: forget it
+        setToken(null);
+        state.user = null;
+    }
+
+    return state.user;
+}
+
+async function startSession(path, credentials) {
+    const { token, user } = await api.post(path, credentials);
+
+    setToken(token);
+    state.user = user;
+    return user;
+}
+
+export const login = credentials =>
+    startSession('/auth/login', credentials);
+
+export const register = details =>
+    startSession('/auth/register', details);
+
+export function logout() {
+    setToken(null);
+    state.user = null;
+    state.reservations = [];
+}
+
+export const isAdmin = () => state.user?.role === 'admin';
+
+// ---------- Reservations of the signed-in user ----------
+
+export async function loadReservations() {
+    const { data } = await api.get('/reservations');
+    state.reservations = data;
+}
+
+export async function removeReservation(id) {
+    await api.del(`/reservations/${id}`);
+    state.reservations =
+        state.reservations.filter(item => item.id !== Number(id));
+}
+
+export async function changeStatus(id, status) {
+    const { data } = await api.patch(`/reservations/${id}/status`, { status });
+
+    state.reservations = state.reservations.map(item =>
+        item.id === data.id ? data : item
+    );
+}

@@ -40,6 +40,15 @@ async function controlSubmit() {
         return;
     }
 
+    // Only signed-in customers may reserve (the server enforces it too)
+    if (!model.state.user) {
+        window.location.href =
+            `login.html?next=${encodeURIComponent(
+                'reservation.html' + window.location.search
+            )}`;
+        return;
+    }
+
     formView.renderSpinner();
 
     try {
@@ -53,6 +62,13 @@ async function controlSubmit() {
         );
     } catch (error) {
         // The server re-validates: show its field errors if it sent any
+        if (error.status === 401) {
+            // token expired: sign in again, then come back here
+            model.logout();
+            window.location.href = 'login.html?next=reservation.html';
+            return;
+        }
+
         if (error.errors) formView.showErrors(error.errors);
         formView.showMessage('error', error.message);
     } finally {
@@ -74,12 +90,27 @@ export async function initReservationPage() {
         return;
     }
 
+    await model.restoreSession();
+
     formView.setBusy(false);
     formView.populatePackages(model.state.packages);
 
     const params = new URLSearchParams(window.location.search);
     const id = params.get('id') || params.get('packageId');
     if (id) formView.setPackage(id);
+
+    // Prefill the visitor's own details
+    if (model.state.user) {
+        formView.setValues({
+            fullName: model.state.user.name,
+            email: model.state.user.email
+        });
+    } else {
+        formView.showMessage(
+            'error',
+            'Please sign in before you submit a reservation.'
+        );
+    }
 
     refreshSummary();
     formView.addHandlerChange(controlChange);
