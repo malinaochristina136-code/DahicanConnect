@@ -805,3 +805,19 @@ from 1 to 10." I also submitted the empty form and saw the field errors.
 The first version of our Activity 2 code returned error objects and never
 threw, so it did not match the rubric even though the form worked. The AI did
 not notice this until the rubric was compared with the code line by line.
+
+## Profile and settings pages (customer and admin)
+
+### What I asked
+I asked Claude to add a profile page and a settings page that both a customer and an admin can use: edit name and e-mail, and change the password.
+
+### What the AI gave
+- Server: PATCH /api/auth/me (name and e-mail, 409 if the e-mail belongs to someone else, a role sent in the body is ignored) and PUT /api/auth/password (needs the current password, new password 8 to 72 characters). Both use requireAuth, so the user ID comes from the token.
+- Front end: profile.html and settings.html with a ProfileView and SettingsView (they extend the AuthFormView we already had), a profileController, two model functions, and a "Profile" link in the header.
+- 4 new tests in tests/profile.test.js.
+
+### What I checked myself
+I ran npm test (36 tests passing), then manually verified the flows: signed in as both a customer and an admin, updated my name on the profile page and saw the "Profile saved." confirmation, and entered an incorrect current password in settings to confirm the error message appeared.
+
+### Kept / Changed / Rejected
+Kept. We did not add a phone number or a photo to the profile, because that would need a database change and there was little time.
