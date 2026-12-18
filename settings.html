@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings | DahicanConnect</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/packages.css">
+    <link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+
+    <header class="dc-header">
+        <nav class="dc-nav">
+            <a href="index.html" class="dc-logo">
+                Dahican<span>Connect.</span>
+            </a>
+
+            <div class="dc-links">
+                <a href="index.html">Home</a>
+                <a href="packages.html">Surf Lessons</a>
+                <a href="packages.html?category=Rental">Equipment</a>
+                <a href="index.html#about">About Us</a>
+            </div>
+
+            <a href="login.html" class="dc-signin">Sign In</a>
+        </nav>
+    </header>
+
+    <main class="auth-container">
+        <section class="auth-card">
+            <div class="account-tabs">
+                <a href="profile.html">Profile</a>
+                <a href="settings.html" class="active">Settings</a>
+            </div>
+
+            <h1>Settings</h1>
+            <p class="muted">Change your password.</p>
+
+            <form id="passwordForm" novalidate>
+
+                <div class="form-group">
+                    <label for="currentPassword">Current password</label>
+                    <input type="password" id="currentPassword" name="currentPassword" autocomplete="current-password" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="newPassword">New password</label>
+                    <input type="password" id="newPassword" name="newPassword" autocomplete="new-password" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="confirmPassword">Confirm new password</label>
+                    <input type="password" id="confirmPassword" name="confirmPassword" autocomplete="new-password" required>
+                </div>
+
+                <button type="submit" class="reserve-button">Change password</button>
+
+                <div id="formMessage" role="status" aria-live="polite"
+                     class="form-message" style="display: none;"></div>
+            </form>
+        </section>
+    </main>
+
+    <footer class="dc-footer">
+        <p>DahicanConnect &copy; <span id="currentYear"></span></p>
+        <p>Mati City, Davao Oriental, Philippines</p>
+        <small>Academic prototype — sample services and prices.</small>
+    </footer>
+
+    <script type="module" src="js/settings.js"></script>
+    <script type="module" src="js/main.js"></script>
+
+</body>
+</html>
