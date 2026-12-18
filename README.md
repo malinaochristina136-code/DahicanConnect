@@ -13,6 +13,7 @@ Course: ITPFE 1 – Web Systems and Technologies 2, DOrSU (A.Y. 2026–2027).
 - Register / login (bcrypt + JWT), "My reservations" with cancel
 - Admin page to confirm or cancel reservations
 - REST API under `/api` backed by a SQLite database
+- Profile and settings pages for customers and admins (edit name and email, change password)
 
 ## Technologies
 
