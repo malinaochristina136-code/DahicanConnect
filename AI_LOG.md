@@ -817,7 +817,7 @@ I asked Claude to add a profile page and a settings page that both a customer an
 - 4 new tests in tests/profile.test.js.
 
 ### What I checked myself
-I ran npm test (36 tests passing), then manually verified the flows: signed in as both a customer and an admin, updated my name on the profile page and saw the "Profile saved." confirmation, and entered an incorrect current password in settings to confirm the error message appeared.
+Changing my name works: the update saved to my profile. Changing my password also works as expected: when I entered a wrong current password, the system showed an error, which means the validation is working correctly.
 
 ### Kept / Changed / Rejected
 Kept. We did not add a phone number or a photo to the profile, because that would need a database change and there was little time.
