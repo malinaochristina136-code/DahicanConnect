@@ -23,3 +23,16 @@ export async function createUser({ name, email, passwordHash, role = 'customer' 
 
     return findUserById(lastInsertRowid);
 }
+
+// Change name and e-mail (role and password are never touched here)
+export async function updateProfile(id, { name, email }) {
+    db.prepare('UPDATE users SET name = ?, email = ? WHERE id = ?')
+        .run(name, email, id);
+
+    return findUserById(id);
+}
+
+export async function updatePasswordHash(id, passwordHash) {
+    db.prepare('UPDATE users SET password_hash = ? WHERE id = ?')
+        .run(passwordHash, id);
+}

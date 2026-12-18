@@ -124,6 +124,16 @@ export function logout() {
     state.reservations = [];
 }
 
+// Save a new name / e-mail for the signed-in user
+export async function updateProfile(values) {
+    const { user } = await api.patch('/auth/me', values);
+    state.user = user;
+    return user;
+}
+
+export const changePassword = values =>
+    api.put('/auth/password', values);
+
 export const isAdmin = () => state.user?.role === 'admin';
 
 // ---------- Reservations of the signed-in user ----------

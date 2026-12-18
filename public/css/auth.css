@@ -77,3 +77,24 @@
     padding: 12px 14px;
     line-height: 1.5;
 }
+
+/* Profile / settings tabs */
+.account-tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.account-tabs a {
+    padding: 8px 16px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.account-tabs a.active {
+    background: var(--deep);
+    color: var(--white);
+    border-color: var(--deep);
+}
