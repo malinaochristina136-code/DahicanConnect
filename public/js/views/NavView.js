@@ -25,6 +25,7 @@ class NavView extends View {
 
         if (!this._parentElement.querySelector('#signOut')) {
             link.insertAdjacentHTML('afterend', `
+                <a href="profile.html" class="dc-signout">Profile</a>
                 <button type="button" id="signOut" class="dc-signout"
                         title="Signed in as ${escapeHtml(user.name)}">
                     Sign out
