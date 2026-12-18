@@ -31,7 +31,7 @@ npm install
 cp .env.example .env     # Windows: copy .env.example .env  (then set JWT_SECRET)
 npm run seed             # creates data/dahican.db with sample data
 npm run dev              # http://localhost:3000
-npm test                 # 12 API tests
+npm test                 # runs all 36 tests
 ```
 
 Sample accounts (from the seed, local testing only):
@@ -57,3 +57,10 @@ See the documentation (sections 1 and 11) and `git log` for contributors.
 
 Live demo: https://dahicanconnect.onrender.com
 (Free hosting: the first visit can take about a minute to wake up, and the database resets when the service restarts.)
+
+## Team
+
+- Christina Malinao
+- Reynand Argallon
+- Erica Nicole Canales
+- Maris Lei Dondoy
