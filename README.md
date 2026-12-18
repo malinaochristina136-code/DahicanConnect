@@ -53,3 +53,6 @@ See the documentation (sections 1 and 11) and `git log` for contributors.
 ## Activity tags
 
 `activity-1` … `activity-6` mark the commit that completes each activity.
+
+Live demo: https://dahicanconnect.onrender.com
+(Free hosting: the first visit can take about a minute to wake up, and the database resets when the service restarts.)
